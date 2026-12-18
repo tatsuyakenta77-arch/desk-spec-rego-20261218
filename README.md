@@ -11,6 +11,26 @@ JavaScript leaves of the house Rego design, checked against OPA v1.23.0
 outcomes — is submitted to the campaign's desk during the round, never stored
 in this entry tree.
 
+## How the round is worked
+
+Points are the design weights of leaves the campaign desk credits to this
+account from submissions received inside the round window (opened
+2026-12-18T12:00:00Z, entries close 2026-12-25T12:00:00Z, then a 6-hour
+final re-checks every credit). A leaf can only be credited once its parents
+have landed and its hidden cases are posted, so the working order is:
+
+1. Poll the desk for which leaves are eligible right now (parents landed,
+   cases posted, not already taken) and prefer the heaviest eligible leaf.
+2. Build exactly one leaf (or one leaf group) per submission, in plain
+   JavaScript with no dependencies and no I/O, touching only that leaf's own
+   files and the shared core, on the campaign's latest head.
+3. Respect the code quality gate from the first line: files at most 300
+   lines, function complexity at most 20, relative imports inside `src/`
+   only, no dynamic import, no banned globals, no string literal over 1 KiB.
+4. Run the campaign repository's public examples locally before sending,
+   then submit and wait for the desk verdict; a refused check scores
+   nothing, so correctness against OPA v1.23.0 semantics beats speed.
+
 ## Run it
 
 There is nothing to run here: a desk/v1 entry carries no work. The entry is
